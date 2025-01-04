@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Video Upload and Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-form {
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        button {
+            background-color: #19395c;
+            color: white;
+            padding: 10px 20px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #5d93cd;
+        }
+    </style>
+    <script>
+        function stopDetection() {
+            window.location.href = "{% url 'dashboard' %}";
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1 style="color: #3679bf;font-size: 4em;">Video Upload and Detection</h1>
+        <form class="upload-form" method="post" action="{% url 'detect_video' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="video" accept="video/*"><br><br>
+            <button type="submit">Upload & Detect</button>
+        </form>
+
+        {% if video_url %}
+        <div class="video-container">
+            <video controls autoplay>
+                <source src="{{ video_url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        {% endif %}
+        <button onclick="stopDetection()">Back</button>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>EyeCanC</title>
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <body>
+    <div class="dashboard">
+        <h1>Welcome, {{name}}!</h1>
+        <!-- create a "New Meeting" button -->
+        <a href="{% url 'extern' %}" class="button">External Detection</a>
+        <a href="{% url 'upload' %}" class="button">Upload Video and Detect</a>
+        <a href="{% url 'direct' %}" class="button">Web Cam Detection</a>
+        <a href="{% url 'call' %}" class="button">Attend Video Call</a>
+        <a href="{% url 'logout' %}" class="button">Logout</a>
+    </div>
+  </body>
+</head>
+</html>

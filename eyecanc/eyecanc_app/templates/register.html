@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Signup | EyeCanC</title>
+    <!-- Custom CSS File -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="registration form">
+            <header>Signup</header>
+            <form action="{% url 'register' %}" method="POST">
+                {% csrf_token %}
+                <input type="text" placeholder="Enter your first name" name="first_name" class="input-field">
+                <input type="text" placeholder="Enter your last name" name="last_name" class="input-field">
+                <input type="text" placeholder="Enter your email" name="email" class="input-field">
+                <input type="password" placeholder="Create a password" name="password1" class="input-field">
+                <input type="password" placeholder="Confirm your password" name="password2" class="input-field">
+                <input type="submit" class="button" value="Signup">
+                <center>
+                    {% if error %}
+                    <p style="color: red;">{{ error }}</p>
+                    {% endif %}
+                </center>
+            </form>
+            <div class="signup">
+                <span class="signup">Already have an account?
+                    <a href="{% url 'login' %}" class="login-link">Signin</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

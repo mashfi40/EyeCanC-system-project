@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection Video</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            text-align: center;
+            background-color: #6381a1;
+            color: #fff;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #112841;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #6aa3dd;
+        }
+
+        img {
+            margin-top: 20px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <script>
+        function stopDetection() {
+            alert('Drowsiness detection stopped!');
+            window.location.href = "{% url 'dashboard' %}";
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Drowsiness Detection</h1>
+        <button onclick="stopDetection()">Stop Detection</button>
+        <br><br>
+        <!-- Replace this URL with the actual URL to stream the detection -->
+        <img src="{% url 'external' %}" alt="Detection Video">
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Drowsiness Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            background-color: #4c5caf;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #4562a0;
+        }
+
+        img {
+            margin-top: 20px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+
+
+    <script>
+
+        
+        function stopDetection() {
+            alert('Drowsiness detection stopped!');
+
+            window.location.href = "{% url 'dashboard' %}";
+            sound.stop();
+        }
+
+    </script>
+</head>
+
+<body>
+    <h1>Drowsiness Detection</h1>
+
+    <button onclick="stopDetection()">Stop Detection</button>
+    <br><br>
+
+
+    <!-- Replace this URL with the actual URL to stream the detection -->
+    <img src="{% url 'detect_drowsiness' %}" width="640" height="480">
+</body>
+
+</html>

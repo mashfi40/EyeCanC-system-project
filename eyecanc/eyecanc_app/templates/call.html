@@ -1,0 +1,21 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>EyeCanC</title>
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <body>
+    <div class="dashboard">
+        <h1>Welcome, {{name}}!</h1>
+        <!-- create a "New Meeting" button -->
+        <a href="{% url 'meeting' %}" class="button">Create New Meeting</a>
+        <a href="{% url 'join_room' %}" class="button">Join meeting</a>
+        <a href="{% url 'dashboard' %}" class="button">Back to Menu</a>
+    </div>
+  </body>
+</head>
+</html>
